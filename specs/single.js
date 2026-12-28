@@ -8,7 +8,17 @@ describe('Add todo Lists', function () {
     it('Add Customer Test', function () {
 
 
-        browser.get('https://lambdatest.github.io/sample-todo-app/');
+        browser.get('https://www.testmuai.com/selenium-playground/todo-app/');
+
+        // The page is server-rendered by React: the form is visible before it works,
+        // and clicking "Add" too early reloads the page. Wait until React is attached.
+        browser.wait(function () {
+            return browser.executeScript(
+                "var button = document.getElementById('addbutton');" +
+                "for (var key in button) { if (key.indexOf('__react') === 0) { return true; } }" +
+                "return false;"
+            );
+        }, 20000, 'To-do app did not become interactive');
 
         browser.driver.findElement(by.name('li1')).then(function (foundElement) {
             foundElement.click();
@@ -275,7 +285,7 @@ describe('Add todo Lists', function () {
         browser.driver.findElement(by.name('li26')).then(function (foundElement) {
             foundElement.click();
         });
-        var foo = element(by.xpath('//html/body/div/div/div/ul/li[6]/span'));
+        var foo = element(by.xpath('//input[@name="li6"]/following-sibling::span'));
         expect(foo.getText()).toEqual("Yey, Let's add it to list");
 
         browser.driver.findElement(by.name('li26')).then(function (foundElement) {

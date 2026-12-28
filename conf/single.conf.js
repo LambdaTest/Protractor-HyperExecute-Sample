@@ -9,7 +9,7 @@ jasmineReporters = require('jasmine-reporters');
 
 exports.config = {
 
-    'specs': ["../specs/single.js" , "../specs/fileupload.js"],
+    'specs': ["../specs/single.js" , "../specs/protractorApi.js"],
 
   seleniumAddress: 'https://'+ username +':'+ accessKey  +'@hub.lambdatest.com/wd/hub',
 

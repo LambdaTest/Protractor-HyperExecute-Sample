@@ -21,7 +21,7 @@ pre:
 matrix:
   os: [linux]
   browser: ["chrome","firefox","edge"]
-  Specs: ["specs/fileupload.js","specs/single.js"]
+  Specs: ["specs/protractorApi.js","specs/single.js"]
 
 mergeArtifacts: true
 
