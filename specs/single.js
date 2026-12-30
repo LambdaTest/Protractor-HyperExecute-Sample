@@ -10,19 +10,17 @@ describe('Add todo Lists', function () {
 
         browser.get('https://www.testmuai.com/selenium-playground/todo-app/');
 
-        // The page is server-rendered by React: the form is visible before it works,
-        // and clicking "Add" too early reloads the page. Wait until React is attached.
+        // The page is server-rendered, so it is visible before it reacts to clicks. The
+        // counter only changes once the app is ready, so click li1 until it does.
+        function firstItemCounted() {
+            return browser.driver.findElement(by.xpath("//p[contains(., 'tasks remaining')]")).getText()
+                .then(function (text) { return text.indexOf('4 of 5') !== -1; });
+        }
         browser.wait(function () {
-            return browser.executeScript(
-                "var button = document.getElementById('addbutton');" +
-                "for (var key in button) { if (key.indexOf('__react') === 0) { return true; } }" +
-                "return false;"
-            );
+            return firstItemCounted().then(function (counted) {
+                return counted || browser.driver.findElement(by.name('li1')).click().then(firstItemCounted);
+            });
         }, 20000, 'To-do app did not become interactive');
-
-        browser.driver.findElement(by.name('li1')).then(function (foundElement) {
-            foundElement.click();
-        });
 
         browser.driver.findElement(by.name('li2')).then(function (foundElement) {
             foundElement.click();

@@ -1,3 +1,7 @@
+// This spec needs a real AngularJS page to show Protractor's Angular synchronization, so it uses
+// the public Protractor docs. That site is external and Protractor reached end-of-life in August
+// 2023: if this spec starts failing, check that https://www.protractortest.org is still up.
+// Keep a desktop resolution: the API menu is hidden below 768px.
 describe('Protractor API docs', function () {
     var searchBox = element(by.model('searchTerm')),
         menuItems = element.all(by.css('.api-left-nav li a')),
@@ -8,9 +12,16 @@ describe('Protractor API docs', function () {
     }
 
     beforeEach(function () {
-        // This page is an AngularJS app, so let Protractor wait for it
-        browser.waitForAngularEnabled(true);
+        // Load the page first and turn on Angular synchronization afterwards. Otherwise Protractor
+        // pauses Angular's start-up through window.name, which Firefox clears between sites.
+        browser.waitForAngularEnabled(false);
         browser.get('https://www.protractortest.org/#/api');
+        browser.wait(function () {
+            return browser.driver.findElements(by.css('.api-left-nav li a')).then(function (links) {
+                return links.length > 0;
+            });
+        }, 20000, 'Protractor API docs did not load');
+        browser.waitForAngularEnabled(true);
     });
 
     afterEach(function () {

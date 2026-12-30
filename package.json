@@ -9,8 +9,7 @@
     "local": "./node_modules/.bin/protractor conf/local.conf.js",
     "parallel": "./node_modules/.bin/protractor conf/parallel.conf.js",
     "parallel_local": "./node_modules/.bin/protractor conf/parallel_local.conf.js",
-    "protractorapi": "./node_modules/.bin/protractor conf/protractorApi.conf.js",
-    "nonanguploadfile": "./node_modules/.bin/protractor conf/nonAngularfileupload.conf.js"
+    "protractorapi": "./node_modules/.bin/protractor conf/protractorApi.conf.js"
   },
   "repository": {
     "type": "git",
