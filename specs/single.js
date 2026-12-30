@@ -8,11 +8,19 @@ describe('Add todo Lists', function () {
     it('Add Customer Test', function () {
 
 
-        browser.get('https://lambdatest.github.io/sample-todo-app/');
+        browser.get('https://www.testmuai.com/selenium-playground/todo-app/');
 
-        browser.driver.findElement(by.name('li1')).then(function (foundElement) {
-            foundElement.click();
-        });
+        // The page is server-rendered, so it is visible before it reacts to clicks. The
+        // counter only changes once the app is ready, so click li1 until it does.
+        function firstItemCounted() {
+            return browser.driver.findElement(by.xpath("//p[contains(., 'tasks remaining')]")).getText()
+                .then(function (text) { return text.indexOf('4 of 5') !== -1; });
+        }
+        browser.wait(function () {
+            return firstItemCounted().then(function (counted) {
+                return counted || browser.driver.findElement(by.name('li1')).click().then(firstItemCounted);
+            });
+        }, 20000, 'To-do app did not become interactive');
 
         browser.driver.findElement(by.name('li2')).then(function (foundElement) {
             foundElement.click();
@@ -275,7 +283,7 @@ describe('Add todo Lists', function () {
         browser.driver.findElement(by.name('li26')).then(function (foundElement) {
             foundElement.click();
         });
-        var foo = element(by.xpath('//html/body/div/div/div/ul/li[6]/span'));
+        var foo = element(by.xpath('//input[@name="li6"]/following-sibling::span'));
         expect(foo.getText()).toEqual("Yey, Let's add it to list");
 
         browser.driver.findElement(by.name('li26')).then(function (foundElement) {

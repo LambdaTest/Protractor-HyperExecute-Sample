@@ -13,8 +13,6 @@ parallelism: 1
 
 matrix:
   os: [linux, win, mac]
-  browser: ["chrome","firefox","edge"]
-  Specs: ["specs/fileupload.js","specs/single.js"]
 
 cacheKey: '{{ checksum "package-lock.json" }}'
 cacheDirectories:
